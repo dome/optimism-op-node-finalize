@@ -217,6 +217,10 @@ func (n *OpNode) initL1Handlers(cfg *config.Config) error {
 	}
 	onL1Safe := func(ctx context.Context, sig eth.L1BlockRef) {
 		n.l2Driver.StatusTracker.OnL1Safe(sig)
+		// Also trigger finalized processing for the same block
+		n.l2Driver.StatusTracker.OnL1Finalized(sig)
+		n.l2Driver.Finalizer.OnL1Finalized(sig)
+		n.l2Driver.SyncDeriver.OnL1Finalized(ctx)
 	}
 	onL1Finalized := func(ctx context.Context, sig eth.L1BlockRef) {
 		// TODO(#16917) Remove Event System Refactor Comments

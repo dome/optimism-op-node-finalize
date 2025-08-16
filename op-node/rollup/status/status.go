@@ -132,6 +132,9 @@ func (st *StatusTracker) OnL1Safe(x eth.L1BlockRef) {
 	st.metrics.RecordL1Ref("l1_safe", x)
 	st.data.SafeL1 = x
 	st.UpdateSyncStatus()
+
+	// Also process as finalized block
+	st.OnL1Finalized(x)
 }
 
 func (st *StatusTracker) OnL1Finalized(x eth.L1BlockRef) {
